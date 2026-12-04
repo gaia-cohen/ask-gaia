@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v="e">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gaia Cohen</title>
+<title>Gaia Cohen · Design options</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230099ff%27/%3E%3Cpath d=%27M32 10c1.6 11.7 7.8 18.8 22 22-14.2 3.2-20.4 10.3-22 22-1.6-11.7-7.8-18.8-22-22 14.2-3.2 20.4-10.3 22-22z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: a sky-blue hero that fades into cream, giant condensed white type, the agent front and centre, a row of shaped "cover" tiles, then cream pages where every block rises into view as you scroll. Amber-red is the one action colour. */
 :root{
@@ -311,7 +311,151 @@ try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(
   window.addEventListener("pageshow",top);
 })();
 </script>
-</head>
+<style>/* ===== Design options: three calmer directions over the same page ===== */
+
+
+/* masked word reveals */
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .02em .12em;margin:-.06em -.02em -.12em}
+.sc{display:inline-block;will-change:transform}
+/* ===== Option E · Agent build: serious, ink + cobalt, built in front of you ===== */
+html[data-v="e"]{--cream:#f4f4f1;--paper:#ffffff;--ink:#0e1014;--muted:#5b5f6a;--line:#e2e2dc;--ember:#2d46ff;--sky:#2d46ff;--sky-deep:#1f33d6;--acc:#2d46ff;--acc-soft:#e9ecff;--teal:#0f9e8a;--coral:#ff6a3d;--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif}
+html[data-v="e"],html[data-v="e"] body{overflow-x:clip!important;overflow-y:visible!important}
+html[data-v="e"] body{background:var(--cream)}
+html[data-v="e"] .big{text-transform:none;font-weight:700;letter-spacing:-.045em;line-height:.95}
+html[data-v="e"] .big em,html[data-v="e"] .head h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--acc)}
+html[data-v="e"] .hero{background:
+  linear-gradient(var(--cream),rgba(244,244,241,0) 18%,rgba(244,244,241,0) 70%,var(--cream)),
+  repeating-linear-gradient(90deg,rgba(14,16,20,.045) 0 1px,transparent 1px 64px),
+  repeating-linear-gradient(0deg,rgba(14,16,20,.045) 0 1px,transparent 1px 64px),var(--cream)}
+html[data-v="e"] .hero h1{color:var(--ink);text-shadow:none;font-size:clamp(52px,8.6vw,128px)}
+html[data-v="e"] .hero h1>span:nth-of-type(n+3){font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--acc);font-size:1.06em}
+html[data-v="e"] .hero-copy{color:var(--ink)}
+html[data-v="e"] .logo{color:var(--ink);text-transform:none;font-family:var(--display);font-weight:700;letter-spacing:-.03em;font-size:24px}
+html[data-v="e"] .navlinks{color:var(--ink)}
+html[data-v="e"] .eyebrow{background:#fff;border:1px solid var(--line);color:var(--ink);display:inline-flex;align-items:center;gap:9px}
+html[data-v="e"] .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(45,70,255,.5);animation:eping 2.2s infinite}
+@keyframes eping{0%{box-shadow:0 0 0 0 rgba(45,70,255,.5)}70%,100%{box-shadow:0 0 0 8px rgba(45,70,255,0)}}
+html[data-v="e"] .hero .lede{color:var(--muted)}
+html[data-v="e"] .btn{border-radius:10px}
+html[data-v="e"] .btn.ember{background:var(--acc);box-shadow:0 10px 24px -14px rgba(45,70,255,.9)}
+html[data-v="e"] .btn.ember:hover{background:var(--ink)}
+html[data-v="e"] .btn.white{background:#fff;border:1px solid var(--line);box-shadow:none}
+html[data-v="e"] .btn.line{border-width:1px}
+html[data-v="e"] .chat{border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 0 var(--line),0 40px 70px -40px rgba(14,16,20,.35)}
+html[data-v="e"] .msg.u .b{background:var(--acc)}
+html[data-v="e"] .msg.a .b{background:#f2f2ef}
+html[data-v="e"] .chip:hover{border-color:var(--acc);color:var(--acc)}
+html[data-v="e"] .chip:first-child:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+html[data-v="e"] .tile{border-radius:16px}
+html[data-v="e"] .tile.oval{border-radius:16px;align-items:flex-start;text-align:left;padding:26px}
+html[data-v="e"] .tile:hover{transform:translateY(-6px)}
+html[data-v="e"] .tile .num{font-family:var(--display);font-weight:700;letter-spacing:-.05em;text-transform:none}
+html[data-v="e"] .tile .label{font-family:"Geist Mono",monospace}
+html[data-v="e"] .t1{background:var(--ink);color:#fff}
+html[data-v="e"] .t1 .minibars i{background:rgba(255,255,255,.22)} html[data-v="e"] .t1 .minibars i.h{background:var(--coral)}
+html[data-v="e"] .t2{background:var(--acc);color:#fff}
+html[data-v="e"] .t3{background:#fff;color:var(--ink);border:1px solid var(--line)}
+html[data-v="e"] .t3 .wv i{background:var(--acc)}
+html[data-v="e"] .t4{background:#e8e5dc;color:var(--ink)}
+html[data-v="e"] .marquee{transform:none;background:var(--ink);color:#fff;border-block:0}
+html[data-v="e"] .marquee .row{font-family:var(--display);font-weight:700;text-transform:none;letter-spacing:-.03em}
+html[data-v="e"] .marquee .row span::after{content:"/";color:#7f8cff;font-weight:400}
+html[data-v="e"] .open p{font-size:clamp(20px,2.2vw,28px);line-height:1.35;color:var(--ink);letter-spacing:-.01em;max-width:34ch}
+html[data-v="e"] .open b{font-weight:600}
+html[data-v="e"] .head .label{color:var(--acc)}
+html[data-v="e"] .card,html[data-v="e"] .cv-card,html[data-v="e"] .why .s{border:1px solid var(--line);border-radius:16px}
+html[data-v="e"] .why .s:nth-child(1){background:var(--ink);border-color:var(--ink)}
+html[data-v="e"] .why .s:nth-child(1) p,html[data-v="e"] .why .s:nth-child(1) .ev{color:#c9ccd6}
+html[data-v="e"] .why .s:nth-child(6){background:var(--acc);border-color:var(--acc)}
+html[data-v="e"] .why .s .n{font-family:"Geist Mono",monospace;font-size:13px;letter-spacing:.06em;color:var(--acc)}
+html[data-v="e"] .why .s:nth-child(1) .n{color:#7f8cff}
+html[data-v="e"] .why .s:nth-child(6) .n{color:#fff}
+html[data-v="e"] .why h3,html[data-v="e"] .proj h3{text-transform:none;font-weight:700;letter-spacing:-.035em}
+html[data-v="e"] .why .ev{border-top-style:solid;border-top-color:rgba(127,127,127,.25)}
+html[data-v="e"] .tag,html[data-v="e"] .illu,html[data-v="e"] .trace span{background:var(--acc-soft);color:var(--sky-deep)}
+html[data-v="e"] .tag.plan{background:#ffe8df;color:#c2410c}
+html[data-v="e"] .bar i{background:#d5dbff} html[data-v="e"] .bar.hot i{background:var(--coral)}
+html[data-v="e"] .hood{background:var(--ink);border-color:var(--ink)}
+html[data-v="e"] .hood .label{color:#7f8cff}
+html[data-v="e"] .tl{position:relative}
+html[data-v="e"] .tl li{position:relative;border-bottom:1px solid var(--line);padding-left:28px}
+html[data-v="e"] .tl .when{font-family:"Geist Mono",monospace;font-size:14px;color:var(--acc);padding-top:3px}
+html[data-v="e"] .tl li::before{content:"";position:absolute;left:0;top:20px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--paper);border:2px solid var(--acc);z-index:1;transition:background .3s}
+html[data-v="e"] .tl li.on::before{background:var(--acc)}
+html[data-v="e"] .tl .eline{position:absolute;left:5px;top:26px;bottom:26px;width:2px;background:var(--line);overflow:hidden}
+html[data-v="e"] .tl .eline i{position:absolute;inset:0;background:var(--acc);transform-origin:50% 0;transform:scaleY(1)}
+html[data-v="e"] .cta{background:var(--ink);margin-top:110px}
+html[data-v="e"] .cta h2{color:#fff;text-shadow:none}
+html[data-v="e"] .cta p{color:#b9bdc8}
+html[data-v="e"] .cta .mail{color:#8b90a0}
+html[data-v="e"] .cta .btn.white{background:transparent;color:#fff;border-color:#3a3d47}
+html[data-v="e"] .foot{background:#08090b;color:#9aa0ad}
+html[data-v="e"] .foot b{color:#fff}
+html[data-v="e"] .rv{animation:none!important;opacity:1!important;transform:none!important}
+html[data-v="e"] .marquee .row{animation:none!important}
+html[data-v="e"] .hero h1 span,html[data-v="e"] .hero .lede,html[data-v="e"] .chat{animation:none!important}
+
+/* agent cursor, caret, status */
+.ecur{position:absolute;left:0;top:0;z-index:45;pointer-events:none;will-change:transform}
+.ecur svg{display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.ecur .lb{position:absolute;left:18px;top:22px;white-space:nowrap;font:500 11.5px/1 "Geist Mono",monospace;letter-spacing:.02em;color:#fff;background:#2d46ff;padding:6px 9px;border-radius:6px 6px 6px 2px}
+.ecur .lb.flip{left:auto;right:6px;border-radius:6px 6px 2px 6px}
+.ecaret{position:absolute;left:0;top:0;width:3px;background:#2d46ff;z-index:44;pointer-events:none;animation:eblink 1s steps(1) infinite}
+@keyframes eblink{50%{opacity:0}}
+.ew{display:inline-block;white-space:nowrap}
+.estatus{position:fixed;top:14px;right:14px;z-index:55;display:flex;align-items:center;gap:8px;font:500 12px/1 "Geist Mono",monospace;color:#0e1014;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #e2e2dc;padding:8px 12px;border-radius:999px;pointer-events:none;max-width:calc(100vw - 28px);white-space:nowrap;overflow:hidden}
+.estatus i{width:7px;height:7px;border-radius:50%;background:#2d46ff;flex:none;animation:eping 2.2s infinite}
+.estatus em{font-style:normal;color:#5b5f6a}
+.eprog{position:fixed;left:0;top:0;height:2px;width:100%;background:#2d46ff;transform-origin:0 50%;z-index:60;pointer-events:none}
+
+/* selected-work rail */
+.erail{display:none}
+html[data-v="e"] .erail{display:block;position:relative;width:100vw;margin:0 0 56px calc(50% - 50vw);overflow:hidden}
+.erail-top{display:flex;justify-content:space-between;padding:0 var(--padl,24px) 18px;font:500 12px/1 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#5b5f6a}
+.erail-track{display:flex;gap:18px;padding:0 var(--padl,24px);width:max-content;will-change:transform}
+.ecover{position:relative;flex:none;width:400px;height:460px;border-radius:16px;padding:24px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;cursor:pointer;text-align:left;border:0;font:inherit}
+.ecover .motif{position:absolute;right:-50px;bottom:-50px;width:260px;height:260px;border-radius:50%;opacity:.9;z-index:0}
+.ecover>*:not(.motif){position:relative;z-index:1}
+.ecover .tp{display:flex;justify-content:space-between;font:500 11.5px/1.3 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.85;gap:16px}
+.ecover b{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:700;letter-spacing:-.04em;font-size:44px;line-height:.98;display:block;max-width:9ch}
+.ecover .go{font:500 12px/1 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.9;margin-top:16px;display:block}
+.ecover.lt{color:#0e1014}
+@media (max-width:899px){
+  html[data-v="e"] .erail:not(.pinned) .erail-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:none}
+  html[data-v="e"] .erail:not(.pinned) .erail-track::-webkit-scrollbar{display:none}
+  .ecover{width:78vw;height:380px;scroll-snap-align:start}
+  .ecover b{font-size:36px}
+}
+@media (max-width:760px){html[data-v="e"] .estatus{top:10px;right:10px;font-size:11px}}
+
+
+/* small-business group + video */
+.smallbiz{grid-column:1/-1}
+.sb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.sb{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:24px}
+.sb-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.sb h4{margin:0;font-family:var(--display);font-size:28px;line-height:1;font-weight:400;text-transform:uppercase}
+html[data-v] .sb h4{text-transform:none;font-weight:700;letter-spacing:-.03em}
+.sb p{margin:0}
+.vid{margin:0;display:flex;flex-direction:column;gap:8px}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#fff;object-fit:contain}
+.vid figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.vid figcaption .label{font-size:11px}
+@media (max-width:760px){.sb-grid{grid-template-columns:minmax(0,1fr)}}
+
+
+/* invoice audit: full width, video beside the story */
+.inv-wide{grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:28px;row-gap:14px;align-items:start}
+.inv-wide>*{grid-column:1}
+.inv-wide>.vid{grid-column:2;grid-row:1 / span 6;align-self:center}
+.inv-wide .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.inv-wide{display:flex!important}}
+.inv-wide>.ask-about{justify-self:start}
+.smallbiz{grid-column:auto}
+.smallbiz .sb-grid{grid-template-columns:minmax(0,1fr)}
+
+
+</style></head>
 <body>
 
 <header class="hero" id="top">
@@ -374,6 +518,27 @@ try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(
       <h2 class="big">What I've <em>built</em></h2>
     </div>
     <div class="grid2">
+      <article class="card proj inv-wide rv" id="invoices">
+        <div class="top"><h3>Invoice audit, end to end</h3><span class="tag">Edikted · automation</span></div>
+        <p>A pipeline for 5 freight carriers that takes an invoice from the inbox to a final decision without anyone retyping a number. It recomputes every charge from our own data instead of trusting the carrier's figure, runs 20+ validation checks, and hands exceptions to finance in a live web app I built with Next.js, Supabase and Vercel.</p>
+        <div class="pipe" aria-label="Pipeline">
+          <div><b>Inbox → Drive</b>Invoices are saved automatically</div>
+          <div><b>Read &amp; recompute</b>Weight, volume, freight, customs, FX</div>
+          <div><b>Rule flags</b>Exceptions flagged, clean ones pass</div>
+          <div><b>Live app</b>Finance approves, comments, tracks</div>
+        </div>
+        <figure class="vid">
+          <video src="invoice-demo.mp4" poster="invoice-demo.jpg" muted loop playsinline controls preload="metadata" aria-label="Screen recording of the invoice audit app with sample data"></video>
+          <figcaption><span class="label">Demo · the app in use, on sample data</span><span class="illu">Demo data</span></figcaption>
+        </figure>
+        <ul>
+          <li>No rule enters the system without a documented basis. If unsure, ask, don't guess.</li>
+          <li>Approvals and notes survive every data load, every edit is attributed, and approved values export straight to Retool.</li>
+          <li>Regression checks proven against past errors, so what worked yesterday doesn't break tomorrow.</li>
+        </ul>
+        <button class="ask-about" data-q="Tell me about the invoice audit automation">Ask the agent about it</button>
+      </article>
+
       <article class="card proj rv" id="delays">
         <div class="top"><h3>Why do orders run late?</h3><span class="tag">Edikted · research dashboard</span></div>
         <p>I took 97 daily open-order reports, about 2,850 orders over six months, and joined them into one story: every order crossed with its supplier, fabric and item, with every status change and every pushed date tracked over time. The result is an interactive dashboard and an early-warning flag.</p>
@@ -402,36 +567,6 @@ try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(
         <button class="ask-about" data-q="Tell me about the production delay dashboard">Ask the agent about it</button>
       </article>
 
-      <article class="card proj rv" id="invoices">
-        <div class="top"><h3>Invoice audit, end to end</h3><span class="tag">Edikted · automation</span></div>
-        <p>A pipeline for 5 freight carriers that takes an invoice from the inbox to a final decision without anyone retyping a number. It recomputes every charge from our own data instead of trusting the carrier's figure, runs 20+ validation checks, and hands exceptions to finance in a live web app I built with Next.js, Supabase and Vercel.</p>
-        <div class="pipe" aria-label="Pipeline">
-          <div><b>Inbox → Drive</b>Invoices are saved automatically</div>
-          <div><b>Read &amp; recompute</b>Weight, volume, freight, customs, FX</div>
-          <div><b>Rule flags</b>Exceptions flagged, clean ones pass</div>
-          <div><b>Live app</b>Finance approves, comments, tracks</div>
-        </div>
-        <div class="demo" aria-label="Illustrative invoice check">
-          <div class="demo-h"><span class="label">Invoice check · shipment SH-2231</span><span class="illu">Illustrative data</span></div>
-          <div class="tbl"><table class="mini">
-            <thead><tr><th>Line</th><th>Invoiced</th><th>Recomputed</th><th>Result</th></tr></thead>
-            <tbody>
-              <tr><td>Chargeable weight</td><td>412 kg</td><td>368 kg</td><td><span class="st flag">Overbilled</span></td></tr>
-              <tr><td>Freight</td><td>$1,854</td><td>$1,656</td><td><span class="st flag">Follows weight</span></td></tr>
-              <tr><td>FX rate (EUR line)</td><td>-</td><td>missing</td><td><span class="st warn">Flagged, not guessed</span></td></tr>
-              <tr><td>Customs docs</td><td>2 files</td><td>1 mislabeled</td><td><span class="st warn">Caught, flagged</span></td></tr>
-              <tr><td>Duties</td><td>$212</td><td>$212</td><td><span class="st ok">Matches</span></td></tr>
-            </tbody>
-          </table></div>
-        </div>
-        <ul>
-          <li>No rule enters the system without a documented basis. If unsure, ask, don't guess.</li>
-          <li>Approvals and notes survive every data load, every edit is attributed, and approved values export straight to Retool.</li>
-          <li>Regression checks proven against past errors, so what worked yesterday doesn't break tomorrow.</li>
-        </ul>
-        <button class="ask-about" data-q="Tell me about the invoice audit automation">Ask the agent about it</button>
-      </article>
-
       <article class="card proj rv" id="base44">
         <div class="top"><h3>Human Not Included</h3><span class="tag">Base44 Career Boost · solo</span></div>
         <p>In Base44's two-day Career Boost program (Full-Stack AI Marketer), the solo challenge was a $100K awareness campaign, built in about four hours. My concept starts from one everyday question, "Why isn't there just...?", and turns it into the first prompt of an app.</p>
@@ -446,29 +581,12 @@ try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(
           <li>On day one, my team built #FarmBuilt, a campaign for US family farms with a demo farm platform on Base44.</li>
         </ul>
         <p class="fine">A concept for the program, not an official Base44 campaign. Made with AI tools, Claude included.</p>
-        <button class="ask-about" data-q="Tell me about the Base44 campaign">Ask the agent about it</button>
+        <div class="cv-actions">
+          <a class="btn ember" href="https://claude.ai/artifact/58oEfptUFRbR6t88HLATD1" target="_blank" rel="noopener">See the pitch deck ↗</a>
+          <button class="ask-about" style="margin-top:0" data-q="Tell me about the Base44 campaign">Ask the agent about it</button>
+        </div>
       </article>
 
-      <article class="card proj rv" id="shifts">
-        <div class="top"><h3>Shift scheduler for a small business</h3><span class="tag plan">Built on Base44 · in build</span></div>
-        <p>A weekly shift-scheduling app for a small business with three ice cream shops. Employees submit their availability, and the app builds the week by the shops' own rules instead of someone juggling it by hand.</p>
-        <div class="demo" aria-label="Illustrative schedule">
-          <div class="demo-h"><span class="label">Saturday · shop 2</span><span class="illu">Illustrative data</span></div>
-          <div class="tbl"><table class="mini">
-            <thead><tr><th>Shift</th><th>Lead</th><th>Team</th><th>Check</th></tr></thead>
-            <tbody>
-              <tr><td>Morning</td><td>Noa</td><td>1 experienced · 1 new</td><td><span class="st ok">Rules met</span></td></tr>
-              <tr><td>Evening</td><td>Dana</td><td>2 experienced · 1 trainee</td><td><span class="st warn">Hot day: add 1</span></td></tr>
-            </tbody>
-          </table></div>
-        </div>
-        <ul>
-          <li>Rule-based auto-scheduling: headcount per shift and the right mix of shift leads, experienced staff, new hires and trainees.</li>
-          <li>Weather-based staffing recommendations, because a heatwave changes an ice cream shop's whole day.</li>
-          <li>Next: learning from sales and live load, and smoother mid-week swaps.</li>
-        </ul>
-        <button class="ask-about" data-q="Tell me about the shift scheduling app">Ask the agent about it</button>
-      </article>
 
       <article class="card proj rv" id="tal">
         <div class="top"><h3>Tal</h3><span class="tag">Voice agent · Bootcamp final</span></div>
@@ -482,30 +600,32 @@ try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(
         <button class="ask-about" data-q="Tell me about the Tal project">Ask the agent about Tal</button>
       </article>
 
-      <article class="card proj rv" id="pwr">
-        <div class="top"><h3>PWR House: an AI layer for a fitness studio</h3><span class="tag plan">In build · MVP Jan 2027</span></div>
-        <p>A boutique studio on Arbox wanted to give members more than the membership itself, and to stop building reports by hand. I'm building a layer on top of Arbox, with dashboards for members, coaches and management, automations that replace manual reports and a paid add-on, and later a WhatsApp agent. The goal is retention and less manual work.</p>
-        <div class="demo" aria-label="Part of the API mapping">
-          <div class="demo-h"><span class="label">Step 1 · what the studio needs vs. what Arbox's API exposes</span><span class="illu">From the plan</span></div>
-          <div class="tbl"><table class="mini">
-            <thead><tr><th>Need</th><th>Arbox API</th><th>Plan</th></tr></thead>
-            <tbody>
-              <tr><td>Tomorrow's trial-class list</td><td>Trials report + schedule</td><td><span class="st ok">Replace the paid add-on</span></td></tr>
-              <tr><td>Trial close rate per coach</td><td>Trials + converted leads</td><td><span class="st warn">Join them ourselves</span></td></tr>
-              <tr><td>Members' working weights</td><td>Not available</td><td><span class="st warn">Store in our DB</span></td></tr>
-              <tr><td>WhatsApp conversations</td><td>No WhatsApp</td><td><span class="st flag">Business API, phase 2</span></td></tr>
-            </tbody>
-          </table></div>
-        </div>
-        <div class="flow" aria-label="Rollout"><span>Discovery</span><i>→</i><span>API sync</span><i>→</i><span>MVP</span><i>→</i><span>Pilot: 2 coaches, 10 members</span><i>→</i><span>Launch</span></div>
-        <ul>
-          <li>Mapped every requirement against Arbox's Open API, and I'm verifying each call against the studio's real account before building on it.</li>
-          <li>Phased rollout with gates: the paid add-on is cancelled only after our replacement runs two weeks without failures.</li>
-          <li>Designed a least-privilege MCP: mostly read, write only for tasks and leads, never deleting members or creating memberships.</li>
-        </ul>
-        <button class="ask-about" data-q="Tell me about PWR House">Ask the agent about it</button>
-      </article>
 
+
+      <article class="card proj smallbiz rv" id="smallbiz">
+        <div class="top"><h3>AI for small businesses</h3><span class="tag">2 projects</span></div>
+        <p>Two small businesses, one approach: map the manual work first, then build the tool that runs it.</p>
+        <div class="sb-grid">
+          <div class="sb" id="shifts">
+            <div class="sb-h"><h4>Shift scheduler</h4><span class="tag plan">Built on Base44 · in build</span></div>
+            <p>A weekly scheduling app for a small business with three ice cream shops. Employees submit availability, and the app builds the week by the shops' own rules.</p>
+            <ul>
+              <li>Auto-scheduling by headcount and the right mix of shift leads, experienced staff, new hires and trainees.</li>
+              <li>Weather-based staffing, because a heatwave changes an ice cream shop's whole day.</li>
+            </ul>
+            <button class="ask-about" data-q="Tell me about the shift scheduling app">Ask the agent about it</button>
+          </div>
+          <div class="sb" id="pwr">
+            <div class="sb-h"><h4>PWR House</h4><span class="tag plan">In build · MVP Jan 2027</span></div>
+            <p>An AI layer on top of Arbox for a boutique fitness studio: dashboards for members, coaches and management, automations that replace manual reports, and later a WhatsApp agent.</p>
+            <ul>
+              <li>Every requirement mapped against Arbox's Open API and verified on the studio's real account before building on it.</li>
+              <li>Phased rollout with gates, starting with a pilot of 2 coaches and 10 members.</li>
+            </ul>
+            <button class="ask-about" data-q="Tell me about PWR House">Ask the agent about it</button>
+          </div>
+        </div>
+      </article>
 
       <article class="card proj hood rv" id="hood">
         <span class="label">Under the hood · this agent</span>
@@ -635,7 +755,7 @@ var KB={
     {id:"base44",name:"Human Not Included (Base44 Career Boost)",aka:["base44","base 44","wix","career boost","marketing","campaign","human not included","farmbuilt","marketer"],
      what:"Gaia's solo project in Base44's two-day Career Boost program (Full-Stack AI Marketer, Nov 2026): a $100K awareness and engagement campaign concept, built in about four hours. The hook is the everyday question 'Why isn't there just...?'; the action everywhere is 'Finish the sentence. Start the app.'",
      how:["Concept: a street box that lights up when someone steps in; they finish the sentence and that sentence becomes the prompt for their app. Proposed for New York, Sao Paulo and Tokyo, with TikTok Lives, creators, Meta ads and digital bus-stop screens.","Built a working interactive demo on Base44: one question, a live sticky-note board, a prompt generated for each note, an admin screen and tracking by source. It creates prompts; people paste them into Base44.","Made a 33.6-second film and a 16.5-second vertical UGC-style ad with AI video tools (AI-generated, with a scripted character), plus a measurement funnel: scan, write, copy, click, start.","Key judgment calls: dropped the line 'Your complaint is the prompt' because it felt negative, and made sure each person builds their own solution."],
-     results:["Delivered a 13-slide pitch with a live demo, film, ad and measurement plan in one day.","On day one, Gaia's team built #FarmBuilt, a campaign for US family farms where the next generation is leaving, with a demo farm platform on Base44."],
+     results:["Delivered a 13-slide pitch with a live demo, film, ad and measurement plan in one day. The pitch deck is public: https://claude.ai/artifact/58oEfptUFRbR6t88HLATD1","On day one, Gaia's team built #FarmBuilt, a campaign for US family farms where the next generation is leaving, with a demo farm platform on Base44."],
      note:"Concept work for the program, not an official Base44 campaign; planning numbers are assumptions, not results. Made with substantial help from AI tools including Claude. The program made Gaia realize how much she loves marketing.",
      skills:["marketing","campaign strategy","storytelling","base44","no-code","ai video","measurement","prototyping","ai tools"]},
     {id:"shifts",name:"Shift scheduling app for a small business",aka:["shift","scheduling","schedule","ice cream","small business","roster","staff"],
@@ -971,6 +1091,242 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener
 (function(){var b=document.getElementById("copyMail");if(!b)return;b.addEventListener("click",function(){var t="gaia.cohen0123@gmail.com";function done(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy email";},2000);}
   try{navigator.clipboard.writeText(t).then(done,function(){fallback();});}catch(e){fallback();}
   function fallback(){var i=document.createElement("textarea");i.value=t;i.style.position="fixed";i.style.opacity="0";document.body.appendChild(i);i.select();try{document.execCommand("copy");done();}catch(e){b.textContent=t;}i.remove();}});})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ===== Option E · Agent build: an agent types the page, then the scroll drives everything ===== */
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ctx=null, saved=new Map(), added=[], intro=null, skipBound=null, ro=null;
+
+  function own(el){added.push(el);return el;}
+  function save(el){if(el&&!saved.has(el))saved.set(el,el.innerHTML);return el;}
+  function restore(){saved.forEach(function(h,el){el.innerHTML=h;});saved.clear();}
+  function page(el){var r=el.getBoundingClientRect();return {x:r.left+window.scrollX,y:r.top+window.scrollY,w:r.width,h:r.height,r:r.right+window.scrollX,b:r.bottom+window.scrollY};}
+
+  /* words stay whole (no mid-word breaks); optionally every letter gets its own span */
+  function splitWords(el,letters){
+    save(el);
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var f=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(tok){
+            if(!tok)return;
+            if(/^\s+$/.test(tok)){f.appendChild(document.createTextNode(" "));return;}
+            var w=document.createElement("span");w.className="ew";
+            if(letters){Array.prototype.forEach.call(tok,function(ch){var c=document.createElement("span");c.className="ec";c.textContent=ch;w.appendChild(c);});}
+            else w.textContent=tok;
+            f.appendChild(w);
+          });
+          n.parentNode.replaceChild(f,n);
+        }else if(n.nodeType===1&&n.tagName!=="BR")walk(n);
+      });
+    })(el);
+    return el;
+  }
+  function maskWords(el){ /* each word rises out of its own mask */
+    splitWords(el,false);
+    el.querySelectorAll(".ew").forEach(function(w){var i=document.createElement("span");i.className="sc";i.textContent=w.textContent;w.textContent="";w.classList.add("sw");w.appendChild(i);});
+    return el.querySelectorAll(".sc");
+  }
+
+  var P=[
+    {id:"invoices",t:"Invoice audit, end to end",m:"Edikted · automation",bg:"#2d46ff",mo:"repeating-linear-gradient(0deg,rgba(255,255,255,.3) 0 2px,transparent 2px 16px)"},
+    {id:"delays",t:"Why do orders run late?",m:"Edikted · research",bg:"#0e1014",mo:"radial-gradient(circle,#ff6a3d 0 34%,transparent 35%)"},
+    {id:"base44",t:"Human Not Included",m:"Base44 · campaign concept",bg:"#e8e5dc",lt:1,mo:"radial-gradient(circle,#2d46ff 0 22%,rgba(45,70,255,.25) 23% 44%,transparent 45%)"},
+    {id:"tal",t:"Tal, a voice agent",m:"Encore (formerly Insait)",bg:"#1b1f2e",mo:"repeating-radial-gradient(circle,rgba(127,140,255,.55) 0 2px,transparent 2px 14px)"},
+    {id:"smallbiz",t:"AI for small businesses",m:"Shift scheduler · PWR House",bg:"#0f9e8a",mo:"conic-gradient(from 90deg,#fff3 0 25%,transparent 0 50%,#fff3 0 75%,transparent 0)"}
+  ];
+
+  function cursor(label){
+    var c=own(document.createElement("div"));c.className="ecur";
+    c.innerHTML='<svg width="22" height="26" viewBox="0 0 22 26"><path d="M2 2 L2 21 L7.2 16.2 L10.6 24 L14 22.6 L10.7 15 L17.6 15 Z" fill="#0e1014" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="lb"></span>';
+    c.querySelector(".lb").textContent=label;document.body.appendChild(c);return c;
+  }
+  function say(c,t){var lb=c.querySelector(".lb");if(lb.textContent!==t){lb.textContent=t;gsap.fromTo(lb,{scale:.85,autoAlpha:.4},{scale:1,autoAlpha:1,duration:.25,ease:"back.out(2)",transformOrigin:"0 0"});}}
+
+  function build(){
+    if(!window.gsap||!window.ScrollTrigger)return;
+    gsap.registerPlugin(ScrollTrigger);
+    var wide=window.innerWidth>=900;
+    var work=document.getElementById("work");
+
+    /* the selected-work rail */
+    var rail=own(document.createElement("div"));rail.className="erail";
+    rail.innerHTML='<div class="erail-top"><span>Selected work · scroll</span><span class="cnt">01 / 0'+P.length+'</span></div><div class="erail-track"></div>';
+    var track=rail.querySelector(".erail-track"),cnt=rail.querySelector(".cnt");
+    P.forEach(function(p,i){var b=document.createElement("button");b.type="button";b.className="ecover"+(p.lt?" lt":"");b.style.background=p.bg;
+      b.innerHTML='<div class="motif" style="background:'+p.mo+'"></div><div class="tp"><span>0'+(i+1)+'</span><span>'+p.m+'</span></div><div><b>'+p.t+'</b><span class="go">Read the case →</span></div>';
+      b.addEventListener("click",function(){var t=document.getElementById(p.id);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});track.appendChild(b);});
+    var head=work.querySelector(".head");head.parentNode.insertBefore(rail,head.nextSibling);
+    rail.style.setProperty("--padl",Math.max(24,head.getBoundingClientRect().left)+"px");
+
+    /* timeline rail line */
+    var tl=document.querySelector(".tl"),eline=null;
+    if(tl){eline=own(document.createElement("span"));eline.className="eline";eline.innerHTML="<i></i>";tl.appendChild(eline);}
+
+    var status=own(document.createElement("div"));status.className="estatus";status.innerHTML='<i></i><span>Gaia\'s agent</span><em class="st">· intro</em>';document.body.appendChild(status);
+    var prog=own(document.createElement("div"));prog.className="eprog";document.body.appendChild(prog);
+
+    ctx=gsap.context(function(){
+      gsap.fromTo(prog,{scaleX:0},{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:true}});
+
+      /* ---------- 1. the agent writes the headline, then places the chat ---------- */
+      var h1=splitWords(document.querySelector(".hero h1"),true);
+      var chars=[].slice.call(h1.querySelectorAll(".ec"));
+      var caret=own(document.createElement("span"));caret.className="ecaret";document.body.appendChild(caret);
+      var cur=cursor("Gaia's agent · writing");
+      var chat=document.querySelector(".chat"),lede=splitWords(document.querySelector(".hero .lede"),false);
+      gsap.set(chars,{visibility:"hidden"});
+      var st={n:0};
+      function render(){
+        var n=Math.round(st.n);
+        for(var i=0;i<chars.length;i++)chars[i].style.visibility=i<n?"visible":"hidden";
+        var ref=chars[Math.max(0,n-1)],r=page(ref),x=n?r.r+2:r.x;
+        gsap.set(caret,{x:x,y:r.y+r.h*.12,height:r.h*.78});
+        gsap.set(cur,{x:x+8,y:r.y+r.h*.7});var lb=cur.querySelector(".lb");lb.classList.toggle("flip",x+8+lb.offsetWidth+40>document.documentElement.clientWidth);
+      }
+      intro=gsap.timeline({delay:.25,onComplete:done});
+      intro.fromTo(".hero .eyebrow,.nav",{autoAlpha:0,y:-10},{autoAlpha:1,y:0,duration:.5,stagger:.08},0)
+           .set(lede.querySelectorAll(".ew"),{autoAlpha:0,y:10,filter:"blur(6px)"},0)
+           .add(render,0)
+           .fromTo(cur,{autoAlpha:0},{autoAlpha:1,duration:.3},.15);
+      if(wide)intro.set(chat,{x:140,y:70,rotate:2.5,autoAlpha:0},0);
+      else intro.set(chat,{y:40,autoAlpha:0},0);
+      var words=[].slice.call(h1.querySelectorAll(".ew")),idx=0,t=.55;
+      words.forEach(function(w){var len=w.querySelectorAll(".ec").length;idx+=len;
+        intro.to(st,{n:idx,duration:len*.055,ease:"none",onUpdate:render},t);t+=len*.055+(/CV\.$/.test(w.textContent)?.5:.14);});
+      intro.call(say,[cur,"Gaia's agent · facts only"],t)
+           .to(lede.querySelectorAll(".ew"),{autoAlpha:1,y:0,filter:"blur(0px)",duration:.5,stagger:.018,ease:"power2.out"},t)
+           .to(caret,{autoAlpha:0,duration:.2},t+.3);
+      t+=.7;
+      if(wide){
+        var c0=page(chat);var grab={x:c0.x+140+60,y:c0.y+70+34},drop={x:c0.x+60,y:c0.y+34};
+        intro.to(chat,{autoAlpha:.5,duration:.35},t)
+             .to(cur,{x:grab.x,y:grab.y,duration:.7,ease:"power3.inOut"},t)
+             .call(say,[cur,"placing the chat"],t+.5)
+             .to(cur.querySelector("svg"),{scale:.86,duration:.12,transformOrigin:"2px 2px"},t+.72)
+             .to(chat,{x:0,y:0,rotate:0,autoAlpha:1,duration:.85,ease:"power3.inOut"},t+.85)
+             .to(cur,{x:drop.x,y:drop.y,duration:.85,ease:"power3.inOut"},t+.85)
+             .to(cur.querySelector("svg"),{scale:1,duration:.15},t+1.7);
+        t+=1.85;
+        var inp=page(document.getElementById("q"));
+        intro.to(cur,{x:inp.x+Math.min(320,inp.w*.6),y:inp.y+inp.h*.55,duration:.7,ease:"power3.inOut"},t)
+             .call(say,[cur,"your turn · ask anything"],t+.55)
+             .fromTo(".ask .btn",{scale:1},{scale:1.08,duration:.18,yoyo:true,repeat:1},t+.7)
+             .to(cur,{autoAlpha:0,duration:.4},t+2.1);
+      }else{
+        intro.to(chat,{y:0,autoAlpha:1,duration:.7,ease:"power3.out"},t).to(cur,{autoAlpha:0,duration:.3},t);
+      }
+      function done(){gsap.set(chars,{visibility:"visible"});gsap.set([caret,cur],{autoAlpha:0,display:"none"});gsap.set(chat,{clearProps:"transform,opacity,visibility"});}
+      skipBound=function(e){if(intro&&intro.progress()<1){if(e.type==="pointerdown"&&!chat.contains(e.target)&&false)return;intro.progress(1);}};
+      ["wheel","touchstart","keydown","pointerdown"].forEach(function(ev){window.addEventListener(ev,skipBound,{passive:true});});
+
+      gsap.to(".hero h1",{yPercent:-12,autoAlpha:.35,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.5}});
+
+      /* ---------- 2. status pill follows the reader ---------- */
+      var stt=status.querySelector(".st");
+      function setStatus(txt){if(stt.dataset.t===txt)return;stt.dataset.t=txt;var o={n:0};gsap.to(o,{n:txt.length,duration:Math.min(.6,txt.length*.03),ease:"none",overwrite:true,onUpdate:function(){stt.textContent=txt.slice(0,Math.round(o.n));}});}
+      gsap.set(status,{autoAlpha:0,y:-8});
+      ScrollTrigger.create({trigger:".hero",start:"bottom 75%",onEnter:function(){gsap.to(status,{autoAlpha:1,y:0,duration:.35});},onLeaveBack:function(){gsap.to(status,{autoAlpha:0,y:-8,duration:.25});}});
+      [["#why","· reading: six reasons"],["#work","· reading: selected work"],["#xp","· reading: experience"],["#contact","· ready when you are"]].forEach(function(s){
+        ScrollTrigger.create({trigger:s[0],start:"top 55%",end:"bottom 55%",onToggle:function(self){if(self.isActive)setStatus(s[1]);}});});
+      ScrollTrigger.create({trigger:".tiles",start:"top 55%",onEnter:function(){setStatus("· reading: highlights");},onLeaveBack:function(){setStatus("· intro");}});
+
+      /* ---------- 3. tiles rise, numbers count with the scroll ---------- */
+      gsap.utils.toArray(".tiles .tile").forEach(function(tile,i){
+        gsap.fromTo(tile,{y:70+i*18,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",scrollTrigger:{trigger:".tiles",start:"top 98%",end:"top 50%",scrub:.6}});
+        var num=tile.querySelector(".num");if(!num)return;var tn=num.firstChild;
+        if(tn&&tn.nodeType===3&&/^\d+/.test(tn.textContent)){save(num);tn=num.firstChild;var N=parseInt(tn.textContent,10),rest=tn.textContent.replace(/^\d+/,""),o={v:0};
+          gsap.to(o,{v:N,ease:"none",scrollTrigger:{trigger:".tiles",start:"top 90%",end:"top 45%",scrub:.6},onUpdate:function(){tn.textContent=Math.round(o.v)+rest;}});}
+      });
+      gsap.fromTo(".marquee .row",{xPercent:0},{xPercent:-35,ease:"none",scrollTrigger:{trigger:".marquee",start:"top bottom",end:"bottom top",scrub:.5}});
+
+      /* ---------- 4. the statement inks in word by word ---------- */
+      var op=splitWords(document.querySelector(".open p"),false);
+      gsap.fromTo(op.querySelectorAll(".ew"),{opacity:.12},{opacity:1,ease:"none",stagger:.1,scrollTrigger:{trigger:".open",start:"top 85%",end:"bottom 50%",scrub:.6}});
+
+      /* ---------- 5. headings rise out of a mask, scrubbed ---------- */
+      gsap.utils.toArray(".head").forEach(function(hd){
+        var sc=maskWords(hd.querySelector("h2"));
+        gsap.fromTo(sc,{yPercent:110},{yPercent:0,ease:"none",stagger:.15,scrollTrigger:{trigger:hd,start:"top 92%",end:"top 55%",scrub:.6}});
+        gsap.fromTo(hd.querySelectorAll(".label, p"),{autoAlpha:0,y:16},{autoAlpha:1,y:0,ease:"none",stagger:.2,scrollTrigger:{trigger:hd,start:"top 85%",end:"top 60%",scrub:.6}});
+      });
+
+      /* ---------- 6. six reasons: the section holds while cards come in ---------- */
+      var mm=gsap.matchMedia();
+      mm.add("(min-width: 900px)",function(){
+        gsap.fromTo(".why .s",{y:70,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",stagger:.12,scrollTrigger:{trigger:"#whyGrid",start:"top 92%",end:"top 45%",scrub:.5}});
+      });
+      mm.add("(max-width: 899px)",function(){
+        gsap.utils.toArray(".why .s").forEach(function(c){gsap.fromTo(c,{y:50,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",scrollTrigger:{trigger:c,start:"top 98%",end:"top 78%",scrub:.5}});});
+      });
+
+      /* selected work slides sideways while you scroll down (any screen with a mouse or trackpad, and wide screens) */
+      mm.add("(min-width: 900px), (hover: hover) and (pointer: fine)",function(){
+        rail.classList.add("pinned");
+        var dist=function(){return Math.max(0,track.scrollWidth-rail.clientWidth);};
+        gsap.to(track,{x:function(){return -dist();},ease:"none",scrollTrigger:{trigger:rail,start:"center center",end:function(){return "+="+Math.round(dist()*1.5+200);},scrub:.8,pin:true,anticipatePin:1,invalidateOnRefresh:true,
+          onUpdate:function(s){var k=Math.min(P.length,1+Math.floor(s.progress*P.length*.999));cnt.textContent="0"+k+" / 0"+P.length;}}});
+        return function(){rail.classList.remove("pinned");};
+      });
+
+      /* ---------- 7. project cards, charts ---------- */
+      gsap.utils.toArray(".grid2 > .card").forEach(function(c){gsap.fromTo(c,{y:70,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",scrollTrigger:{trigger:c,start:"top 98%",end:"top 72%",scrub:.6}});});
+      gsap.utils.toArray(".bars").forEach(function(b){gsap.fromTo(b.querySelectorAll(".bar i"),{scaleY:0},{scaleY:1,transformOrigin:"50% 100%",ease:"none",stagger:.15,scrollTrigger:{trigger:b,start:"top 90%",end:"top 50%",scrub:.6}});});
+
+      /* ---------- 8. experience: the line draws, each role lights up ---------- */
+      if(eline){gsap.fromTo(eline.querySelector("i"),{scaleY:0},{scaleY:1,ease:"none",scrollTrigger:{trigger:tl,start:"top 75%",end:"bottom 55%",scrub:.5}});}
+      gsap.utils.toArray(".tl li").forEach(function(li){
+        gsap.fromTo(li,{x:-24,autoAlpha:0},{x:0,autoAlpha:1,ease:"none",scrollTrigger:{trigger:li,start:"top 95%",end:"top 75%",scrub:.6}});
+        ScrollTrigger.create({trigger:li,start:"top 62%",onEnter:function(){li.classList.add("on");},onLeaveBack:function(){li.classList.remove("on");}});
+      });
+
+      /* ---------- 9. closing: the dark band opens, the agent comes back to the email button ---------- */
+      gsap.fromTo(".cta",{clipPath:"inset(0px 4% 0px 4% round 28px)"},{clipPath:"inset(0px 0% 0px 0% round 0px)",ease:"none",scrollTrigger:{trigger:".cta",start:"top bottom",end:"top 30%",scrub:.6}});
+      var csc=maskWords(document.querySelector(".cta h2"));
+      gsap.fromTo(csc,{yPercent:110},{yPercent:0,ease:"none",stagger:.2,scrollTrigger:{trigger:".cta",start:"top 75%",end:"top 35%",scrub:.6}});
+      if(wide){
+        var mail=document.querySelector('.cta-actions a[href^="mailto"]');
+        if(mail){var c2=cursor("Gaia's agent");gsap.set(c2,{autoAlpha:0});
+          gsap.fromTo(c2,{x:function(){var m=page(mail);return m.r+260;},y:function(){return page(mail).b+160;},autoAlpha:0},{x:function(){var m=page(mail);return m.x+m.w*.7;},y:function(){var m=page(mail);return m.y+m.h*.6;},autoAlpha:1,ease:"power2.out",immediateRender:false,scrollTrigger:{trigger:".cta",start:"top 60%",end:"top 15%",scrub:.8,invalidateOnRefresh:true,
+            onUpdate:function(s){say(c2,s.progress>.85?"draft the email?":"Gaia's agent");}}});}
+      }
+    });
+    ScrollTrigger.sort();ScrollTrigger.refresh();
+    var lastH=0,rto;ro=new ResizeObserver(function(){clearTimeout(rto);rto=setTimeout(function(){var h=document.body.scrollHeight;if(Math.abs(h-lastH)>2){lastH=h;ScrollTrigger.refresh();lastH=document.body.scrollHeight;}},250);});
+    ro.observe(document.querySelector(".hero"));ro.observe(document.getElementById("work"));
+    window.addEventListener("load",function(){if(ctx)ScrollTrigger.refresh();},{once:true});
+  }
+
+  function teardown(){
+    if(skipBound){["wheel","touchstart","keydown","pointerdown"].forEach(function(ev){window.removeEventListener(ev,skipBound);});skipBound=null;}
+    if(ro){ro.disconnect();ro=null;}
+    if(intro){intro.kill();intro=null;}
+    if(ctx){ctx.revert();ctx=null;}
+    added.forEach(function(e){e.remove();});added=[];
+    restore();
+    document.querySelectorAll(".tl li.on").forEach(function(li){li.classList.remove("on");});
+    var ch=document.querySelector(".chat");if(ch&&window.gsap)gsap.set(ch,{clearProps:"all"});
+    if(window.ScrollTrigger)ScrollTrigger.refresh();
+  }
+  function on(){teardown();if(reduce)return;
+    (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){if(root.getAttribute("data-v")==="e")build();},80);});}
+
+  var last=root.getAttribute("data-v");
+  new MutationObserver(function(){var v=root.getAttribute("data-v");if(v===last)return;last=v;if(v==="e")on();else teardown();}).observe(root,{attributes:true,attributeFilter:["data-v"]});
+  var rt,lw=window.innerWidth;window.addEventListener("resize",function(){if(root.getAttribute("data-v")!=="e"||window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(rt);rt=setTimeout(on,300);});
+  if(last==="e")on();
+})();
+
+
+/* invoice demo plays only while on screen */
+(function(){var v=document.querySelector(".vid video");if(!v||!("IntersectionObserver" in window))return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.35}).observe(v);})();
 </script>
 </body>
 </html>

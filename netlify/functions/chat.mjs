@@ -40,7 +40,7 @@ const TOOLS = [
   },
   {
     "name": "get_strengths",
-    "description": "What sets Gaia apart: five strengths, each with concrete evidence from her work. Use for 'why hire her', 'what makes her unique', 'what is she best at'."
+    "description": "What sets Gaia apart: six strengths (including teamwork and energy), each with concrete evidence from her work. Use for 'why hire her', 'what makes her unique', 'what is she best at'."
   },
   {
     "name": "get_profile",
@@ -60,7 +60,7 @@ const TOOLS = [
   },
   {
     "name": "get_project",
-    "description": "Details of one of Gaia's projects by name (e.g. 'Tal', 'PWR House', 'delay dashboard', 'invoice audit', 'this agent'), or empty for the list.",
+    "description": "Details of one of Gaia's projects by name (e.g. 'Tal', 'PWR House', 'delay dashboard', 'invoice audit', 'Base44 campaign', 'shift scheduling app', 'this agent'), or empty for the list.",
     "parameters": {
       "type": "object",
       "properties": {
