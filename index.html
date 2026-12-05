@@ -403,7 +403,7 @@ html[data-v="e"] .hero h1 span,html[data-v="e"] .hero .lede,html[data-v="e"] .ch
 .ecaret{position:absolute;left:0;top:0;width:3px;background:#2d46ff;z-index:44;pointer-events:none;animation:eblink 1s steps(1) infinite}
 @keyframes eblink{50%{opacity:0}}
 .ew{display:inline-block;white-space:nowrap}
-.estatus{position:fixed;top:14px;right:14px;z-index:55;display:flex;align-items:center;gap:8px;font:500 12px/1 "Geist Mono",monospace;color:#0e1014;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #e2e2dc;padding:8px 12px;border-radius:999px;pointer-events:none;max-width:calc(100vw - 28px);white-space:nowrap;overflow:hidden}
+.estatus{position:fixed;top:14px;right:14px;z-index:55;display:flex;align-items:center;gap:8px;font:500 12px/1 "Geist Mono",monospace;color:#0e1014;background:rgba(255,255,255,.96);border:1px solid #e2e2dc;padding:8px 12px;border-radius:999px;pointer-events:none;max-width:calc(100vw - 28px);white-space:nowrap;overflow:hidden}
 .estatus i{width:7px;height:7px;border-radius:50%;background:#2d46ff;flex:none;animation:eping 2.2s infinite}
 .estatus em{font-style:normal;color:#5b5f6a}
 .eprog{position:fixed;left:0;top:0;height:2px;width:100%;background:#2d46ff;transform-origin:0 50%;z-index:60;pointer-events:none}
@@ -421,12 +421,15 @@ html[data-v="e"] .erail{display:block;position:relative;width:100vw;margin:0 0 5
 .ecover .go{font:500 12px/1 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.9;margin-top:16px;display:block}
 .ecover.lt{color:#0e1014}
 @media (max-width:899px){
-  html[data-v="e"] .erail:not(.pinned) .erail-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:none}
+  html[data-v="e"] .erail:not(.pinned) .erail-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--padl,24px);-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:none}
   html[data-v="e"] .erail:not(.pinned) .erail-track::-webkit-scrollbar{display:none}
-  .ecover{width:78vw;height:380px;scroll-snap-align:start}
-  .ecover b{font-size:36px}
+  .ecover{width:min(74vw,320px);height:300px;padding:20px;scroll-snap-align:start}
+  .ecover b{font-size:30px}
+  .ecover .tp{font-size:10.5px;gap:10px}
+  .ecover .tp span:last-child{text-align:right}
+  .ecover .motif{width:190px;height:190px;right:-40px;bottom:-40px}
 }
-@media (max-width:760px){html[data-v="e"] .estatus{top:10px;right:10px;font-size:11px}}
+@media (max-width:760px),(hover:none){html[data-v="e"] .estatus{display:none!important}}
 
 
 /* small-business group + video */
@@ -1156,12 +1159,13 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener
 
     /* the selected-work rail */
     var rail=own(document.createElement("div"));rail.className="erail";
-    rail.innerHTML='<div class="erail-top"><span>Selected work · scroll</span><span class="cnt">01 / 0'+P.length+'</span></div><div class="erail-track"></div>';
+    rail.innerHTML='<div class="erail-top"><span class="hint">Selected work · '+(window.matchMedia("(hover: hover) and (pointer: fine)").matches||window.innerWidth>=900?"scroll":"swipe")+'</span><span class="cnt">01 / 0'+P.length+'</span></div><div class="erail-track"></div>';
     var track=rail.querySelector(".erail-track"),cnt=rail.querySelector(".cnt");
     P.forEach(function(p,i){var b=document.createElement("button");b.type="button";b.className="ecover"+(p.lt?" lt":"");b.style.background=p.bg;
       b.innerHTML='<div class="motif" style="background:'+p.mo+'"></div><div class="tp"><span>0'+(i+1)+'</span><span>'+p.m+'</span></div><div><b>'+p.t+'</b><span class="go">Read the case →</span></div>';
       b.addEventListener("click",function(){var t=document.getElementById(p.id);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});track.appendChild(b);});
     var head=work.querySelector(".head");head.parentNode.insertBefore(rail,head.nextSibling);
+    track.addEventListener("scroll",function(){if(rail.classList.contains("pinned"))return;var c=track.querySelector(".ecover");if(!c)return;var step=c.offsetWidth+18;var k=Math.min(P.length,1+Math.round(track.scrollLeft/step));cnt.textContent="0"+k+" / 0"+P.length;},{passive:true});
     rail.style.setProperty("--padl",Math.max(24,head.getBoundingClientRect().left)+"px");
 
     /* timeline rail line */
@@ -1236,9 +1240,15 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener
         ScrollTrigger.create({trigger:s[0],start:"top 55%",end:"bottom 55%",onToggle:function(self){if(self.isActive)setStatus(s[1]);}});});
       ScrollTrigger.create({trigger:".tiles",start:"top 55%",onEnter:function(){setStatus("· reading: highlights");},onLeaveBack:function(){setStatus("· intro");}});
 
+      /* phones: one-shot reveals that leave no transform behind (iOS Safari leaves stale tiles behind scrubbed cards) */
+      var touch=!window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      function rise(el,fy,trig,start,end,sc,fx){
+        if(touch){gsap.fromTo(el,{y:fx?0:Math.min(fy,28),x:fx?-16:0,autoAlpha:0},{y:0,x:0,autoAlpha:1,duration:.6,ease:"power2.out",clearProps:"transform,opacity,visibility",scrollTrigger:{trigger:trig,start:"top 94%",once:true}});}
+        else gsap.fromTo(el,{y:fx?0:fy,x:fx||0,autoAlpha:0},{y:0,x:0,autoAlpha:1,ease:"none",scrollTrigger:{trigger:trig,start:start,end:end,scrub:sc}});
+      }
       /* ---------- 3. tiles rise, numbers count with the scroll ---------- */
       gsap.utils.toArray(".tiles .tile").forEach(function(tile,i){
-        gsap.fromTo(tile,{y:70+i*18,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",scrollTrigger:{trigger:".tiles",start:"top 98%",end:"top 50%",scrub:.6}});
+        rise(tile,70+i*18,touch?tile:".tiles","top 98%","top 50%",.6);
         var num=tile.querySelector(".num");if(!num)return;var tn=num.firstChild;
         if(tn&&tn.nodeType===3&&/^\d+/.test(tn.textContent)){save(num);tn=num.firstChild;var N=parseInt(tn.textContent,10),rest=tn.textContent.replace(/^\d+/,""),o={v:0};
           gsap.to(o,{v:N,ease:"none",scrollTrigger:{trigger:".tiles",start:"top 90%",end:"top 45%",scrub:.6},onUpdate:function(){tn.textContent=Math.round(o.v)+rest;}});}
@@ -1262,7 +1272,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener
         gsap.fromTo(".why .s",{y:70,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",stagger:.12,scrollTrigger:{trigger:"#whyGrid",start:"top 92%",end:"top 45%",scrub:.5}});
       });
       mm.add("(max-width: 899px)",function(){
-        gsap.utils.toArray(".why .s").forEach(function(c){gsap.fromTo(c,{y:50,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",scrollTrigger:{trigger:c,start:"top 98%",end:"top 78%",scrub:.5}});});
+        gsap.utils.toArray(".why .s").forEach(function(c){rise(c,50,c,"top 98%","top 78%",.5);});
       });
 
       /* selected work slides sideways while you scroll down (any screen with a mouse or trackpad, and wide screens) */
@@ -1275,18 +1285,18 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener
       });
 
       /* ---------- 7. project cards, charts ---------- */
-      gsap.utils.toArray(".grid2 > .card").forEach(function(c){gsap.fromTo(c,{y:70,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",scrollTrigger:{trigger:c,start:"top 98%",end:"top 72%",scrub:.6}});});
+      gsap.utils.toArray(".grid2 > .card").forEach(function(c){rise(c,70,c,"top 98%","top 72%",.6);});
       gsap.utils.toArray(".bars").forEach(function(b){gsap.fromTo(b.querySelectorAll(".bar i"),{scaleY:0},{scaleY:1,transformOrigin:"50% 100%",ease:"none",stagger:.15,scrollTrigger:{trigger:b,start:"top 90%",end:"top 50%",scrub:.6}});});
 
       /* ---------- 8. experience: the line draws, each role lights up ---------- */
       if(eline){gsap.fromTo(eline.querySelector("i"),{scaleY:0},{scaleY:1,ease:"none",scrollTrigger:{trigger:tl,start:"top 75%",end:"bottom 55%",scrub:.5}});}
       gsap.utils.toArray(".tl li").forEach(function(li){
-        gsap.fromTo(li,{x:-24,autoAlpha:0},{x:0,autoAlpha:1,ease:"none",scrollTrigger:{trigger:li,start:"top 95%",end:"top 75%",scrub:.6}});
+        rise(li,0,li,"top 95%","top 75%",.6,-24);
         ScrollTrigger.create({trigger:li,start:"top 62%",onEnter:function(){li.classList.add("on");},onLeaveBack:function(){li.classList.remove("on");}});
       });
 
       /* ---------- 9. closing: the dark band opens, the agent comes back to the email button ---------- */
-      gsap.fromTo(".cta",{clipPath:"inset(0px 4% 0px 4% round 28px)"},{clipPath:"inset(0px 0% 0px 0% round 0px)",ease:"none",scrollTrigger:{trigger:".cta",start:"top bottom",end:"top 30%",scrub:.6}});
+      if(!touch)gsap.fromTo(".cta",{clipPath:"inset(0px 4% 0px 4% round 28px)"},{clipPath:"inset(0px 0% 0px 0% round 0px)",ease:"none",scrollTrigger:{trigger:".cta",start:"top bottom",end:"top 30%",scrub:.6}});
       var csc=maskWords(document.querySelector(".cta h2"));
       gsap.fromTo(csc,{yPercent:110},{yPercent:0,ease:"none",stagger:.2,scrollTrigger:{trigger:".cta",start:"top 75%",end:"top 35%",scrub:.6}});
       if(wide){
