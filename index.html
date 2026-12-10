@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gaia Cohen · Design options</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230099ff%27/%3E%3Cpath d=%27M32 10c1.6 11.7 7.8 18.8 22 22-14.2 3.2-20.4 10.3-22 22-1.6-11.7-7.8-18.8-22-22 14.2-3.2 20.4-10.3 22-22z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<title>Gaia Cohen · Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -343,6 +343,37 @@ html[data-v="e"] .btn.white{background:#fff;border:1px solid var(--line);box-sha
 html[data-v="e"] .btn.line{border-width:1px}
 html[data-v="e"] .chat{border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 0 var(--line),0 40px 70px -40px rgba(14,16,20,.35)}
 html[data-v="e"] .msg.u .b{background:var(--acc)}
+/* Tal: real call excerpt, played as text */
+.call .flow span{transition:background .25s,color .25s,border-color .25s}
+.call .flow span.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.call-log{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px;scroll-behavior:smooth;overscroll-behavior:contain}
+.call-log .msg{animation:callin .35s ease both}
+.call-log .msg .who{font:500 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.call-log .msg.u .who{align-self:flex-end}
+.call-log .msg .b{font-size:14.5px}
+.call-log .tool{align-self:center;font:500 11px/1.3 var(--mono);color:var(--sky-deep);background:var(--acc-soft);border-radius:6px;padding:4px 8px;animation:callin .35s ease both}
+.call-log .gap{align-self:center;font:500 11px/1 var(--mono);color:var(--muted);letter-spacing:.1em}
+.call-replay{align-self:flex-start;font:600 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);cursor:pointer}
+.call-replay:hover{border-color:var(--ink)}
+@keyframes callin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.call-log .msg,.call-log .tool{animation:none}}
+@media (max-width:600px){.call-log{height:300px}}
+/* Base44: campaign slides carousel */
+.carousel{display:flex;flex-direction:column;gap:10px;min-width:0}
+.car-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:14px}
+.car-track::-webkit-scrollbar{display:none}
+.car-track img{flex:0 0 78%;width:78%;height:auto;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;border-radius:14px;border:1px solid var(--line);background:#ff6a00}
+.car-nav{display:flex;align-items:center;gap:10px}
+.car-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px;cursor:pointer}
+.car-btn:hover:not(:disabled){border-color:var(--ink)}
+.car-btn:disabled{opacity:.35;cursor:default}
+.car-count{font:500 12px/1 var(--mono);color:var(--muted);min-width:44px;text-align:center}
+@media (max-width:600px){.car-track img{flex-basis:86%;width:86%}}
+/* Gaia cutout beside the "Why Gaia" heading */
+.why-top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px}
+.why-top .head{margin-bottom:40px}
+.me-cut{display:block;height:clamp(300px,34vw,440px);width:auto;margin-bottom:-1px;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+@media (max-width:700px){.why-top{grid-template-columns:1fr;gap:0}.me-cut{order:-1;height:300px;justify-self:center}}
 html[data-v="e"] .msg.a .b{background:#f2f2ef}
 html[data-v="e"] .chip:hover{border-color:var(--acc);color:var(--acc)}
 html[data-v="e"] .chip:first-child:hover{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -507,9 +538,12 @@ html[data-v] .sb h4{text-transform:none;font-weight:700;letter-spacing:-.03em}
 
 <div class="wrap">
   <section id="why">
-    <div class="head rv">
-      <span class="label">Why Gaia</span>
-      <h2 class="big">Six reasons<br>to <em>hire me</em></h2>
+    <div class="why-top">
+      <div class="head rv">
+        <span class="label">Why Gaia</span>
+        <h2 class="big">Six reasons<br>to <em>hire me</em></h2>
+      </div>
+      <img class="me-cut rv" src="gaia.webp" alt="Gaia Cohen" width="530" height="920" loading="lazy">
     </div>
     <div class="why" id="whyGrid"></div>
     <div class="why-cta rv"><button class="btn ember" type="button" data-q="Why should I hire her?">Ask my agent: why hire Gaia? ↑</button></div>
@@ -523,7 +557,7 @@ html[data-v] .sb h4{text-transform:none;font-weight:700;letter-spacing:-.03em}
     <div class="grid2">
       <article class="card proj inv-wide rv" id="invoices">
         <div class="top"><h3>Invoice audit, end to end</h3><span class="tag">Edikted · automation</span></div>
-        <p>A pipeline for 5 freight carriers that takes an invoice from the inbox to a final decision without anyone retyping a number. It recomputes every charge from our own data instead of trusting the carrier's figure, runs 20+ validation checks, and hands exceptions to finance in a live web app I built with Next.js, Supabase and Vercel.</p>
+        <p>A pipeline that takes a freight invoice from the inbox to a final decision without anyone retyping a number. It recomputes every charge from our own data and hands exceptions to finance in a live web app I built with Next.js, Supabase and Vercel.</p>
         <div class="pipe" aria-label="Pipeline">
           <div><b>Inbox → Drive</b>Invoices are saved automatically</div>
           <div><b>Read &amp; recompute</b>Weight, volume, freight, customs, FX</div>
@@ -535,16 +569,15 @@ html[data-v] .sb h4{text-transform:none;font-weight:700;letter-spacing:-.03em}
           <figcaption><span class="label">Demo · the app in use, on sample data</span><span class="illu">Demo data</span></figcaption>
         </figure>
         <ul>
-          <li>No rule enters the system without a documented basis. If unsure, ask, don't guess.</li>
-          <li>Approvals and notes survive every data load, every edit is attributed, and approved values export straight to Retool.</li>
-          <li>Regression checks proven against past errors, so what worked yesterday doesn't break tomorrow.</li>
+          <li>Approvals and notes survive every data load, and every edit is attributed.</li>
+          <li>Regression checks against past errors, so what worked yesterday doesn't break tomorrow.</li>
         </ul>
         <button class="ask-about" data-q="Tell me about the invoice audit automation">Ask the agent about it</button>
       </article>
 
       <article class="card proj rv" id="delays">
         <div class="top"><h3>Why do orders run late?</h3><span class="tag">Edikted · research dashboard</span></div>
-        <p>I took 97 daily open-order reports, about 2,850 orders over six months, and joined them into one story: every order crossed with its supplier, fabric and item, with every status change and every pushed date tracked over time. The result is an interactive dashboard and an early-warning flag.</p>
+        <p>I joined six months of daily order reports into one history of every order: its supplier, fabric and item, and every pushed date along the way. The result is an interactive dashboard and an early-warning flag.</p>
         <div class="demo" aria-label="Illustrative chart: chance of another delay by number of past delays">
           <div class="demo-h"><span class="label">Chance an order slips again</span><span class="illu">Illustrative data</span></div>
           <div class="bars">
@@ -553,18 +586,9 @@ html[data-v] .sb h4{text-transform:none;font-weight:700;letter-spacing:-.03em}
             <div class="bar hot"><b>71%</b><i style="height:71%"></i><span>delayed twice</span></div>
             <div class="bar hot"><b>83%</b><i style="height:83%"></i><span>3+ times</span></div>
           </div>
-          <div class="tbl"><table class="mini">
-            <thead><tr><th>Order</th><th>Supplier</th><th>Fabric</th><th>Delays</th><th>Due</th><th>Flag</th></tr></thead>
-            <tbody>
-              <tr><td>PO-4418</td><td>Supplier B</td><td>Linen blend</td><td>2</td><td>in 6 days</td><td><span class="st flag">Likely late</span></td></tr>
-              <tr><td>PO-4392</td><td>Supplier A</td><td>Cotton poplin</td><td>0</td><td>in 9 days</td><td><span class="st ok">On track</span></td></tr>
-              <tr><td>PO-4407</td><td>Supplier D</td><td>Satin</td><td>1</td><td>in 4 days</td><td><span class="st warn">Watch</span></td></tr>
-            </tbody>
-          </table></div>
         </div>
         <ul>
           <li>Suppliers usually announce a delay only once the date has already arrived.</li>
-          <li>An order delayed twice is very likely to slip again.</li>
           <li>A week before the due date, you can already tell whether an order will be late.</li>
         </ul>
         <button class="ask-about" data-q="Tell me about the production delay dashboard">Ask the agent about it</button>
@@ -572,16 +596,24 @@ html[data-v] .sb h4{text-transform:none;font-weight:700;letter-spacing:-.03em}
 
       <article class="card proj rv" id="base44">
         <div class="top"><h3>Human Not Included</h3><span class="tag">Base44 Career Boost · solo</span></div>
-        <p>In Base44's two-day Career Boost program (Full-Stack AI Marketer), the solo challenge was a $100K awareness campaign, built in about four hours. My concept starts from one everyday question, "Why isn't there just...?", and turns it into the first prompt of an app.</p>
-        <div class="demo" aria-label="Campaign loop and metric">
-          <div class="demo-h"><span class="label">One action, everywhere</span><span class="illu">Concept work</span></div>
-          <p class="quote">"AI can finish almost any sentence. Only you can finish this one."</p>
-          <div class="pipe pipe5"><div><b>Scan</b>QR on a street box, bus stop or ad</div><div><b>Write</b>Finish the sentence</div><div><b>Copy</b>Your note becomes a prompt</div><div><b>Click</b>Open Base44</div><div><b>Start</b>Build your app</div></div>
+        <p>A solo awareness campaign for Base44, built in about four hours during their Career Boost program. It starts from one everyday question, "Why isn't there just...?", and turns it into the first prompt of an app.</p>
+        <div class="carousel" aria-roledescription="carousel" aria-label="Human Not Included campaign slides">
+          <div class="car-track" id="carTrack" tabindex="0">
+            <img src="img/hni-1.webp" width="800" height="1000" alt="Slide 1: Why isn't there just...?" loading="lazy">
+            <img src="img/hni-2.webp" width="800" height="1000" alt="Slide 2: Finish the sentence. Start the app. Step in, finish the sentence, Base44 starts building it." loading="lazy">
+            <img src="img/hni-3.webp" width="800" height="1000" alt="Slide 3: The box stays dark until a human steps in. A giant empty product box on a city street." loading="lazy">
+            <img src="img/hni-4.webp" width="800" height="1000" alt="Slide 4: Waiting? Finish the sentence. A bus stop screen asks: Why isn't there just...?" loading="lazy">
+            <img src="img/hni-5.webp" width="800" height="1000" alt="Slide 5: Write what's missing. Get your prompt. Paste it into Base44 and start building." loading="lazy">
+            <img src="img/hni-6.webp" width="800" height="1000" alt="Slide 6: Human included. Everything's in the box. Now you are too." loading="lazy">
+          </div>
+          <div class="car-nav">
+            <button type="button" class="car-btn" id="carPrev" aria-label="Previous slide">←</button>
+            <span class="car-count" id="carCount" aria-live="polite">1 / 6</span>
+            <button type="button" class="car-btn" id="carNext" aria-label="Next slide">→</button>
+          </div>
         </div>
         <ul>
-          <li>Built a working interactive demo on Base44: one question, a live sticky-note board, a prompt for each note, an admin screen and tracking by source.</li>
-          <li>Made a 33-second film and a vertical ad with AI video tools, plus a full measurement plan from scan to app start.</li>
-          <li>On day one, my team built #FarmBuilt, a campaign for US family farms with a demo farm platform on Base44.</li>
+          <li>Built a working demo on Base44, a short film and a vertical ad with AI video tools, and a measurement plan from scan to app start.</li>
         </ul>
         <p class="fine">A concept for the program, not an official Base44 campaign. Made with AI tools, Claude included.</p>
         <div class="cv-actions">
@@ -594,11 +626,15 @@ html[data-v] .sb h4{text-transform:none;font-weight:700;letter-spacing:-.03em}
       <article class="card proj rv" id="tal">
         <div class="top"><h3>Tal</h3><span class="tag">Voice agent · Bootcamp final</span></div>
         <p>A voice booking receptionist for MoveWell, a fictional three-branch fitness studio. Built in the Encore (formerly Insait) AI bootcamp, programmatically with Claude Code over MCP.</p>
-        <div class="flow" aria-label="Tal's conversation flow"><span>Welcome</span><i>→</i><span>Intent router</span><i>→</i><span>Collect name · class · branch · day</span><i>→</i><span>Check availability</span><i>→</i><span>Confirm</span><i>→</i><span>Book</span></div>
+        <div class="demo call" aria-label="Excerpt from a real test call with Tal">
+          <div class="demo-h"><span class="label">A real test call, in text</span><span class="illu">Excerpt · name changed</span></div>
+          <div class="flow" aria-label="Tal's conversation flow"><span data-n="welcome">Welcome</span><i>→</i><span data-n="booking">Booking</span><i>→</i><span data-n="check">Check availability</span><i>→</i><span data-n="offer">Offer slots</span><i>→</i><span data-n="book">Book session</span><i>→</i><span data-n="confirm">Confirmation</span></div>
+          <div class="call-log" id="callLog" tabindex="0" aria-label="Call transcript"></div>
+          <button type="button" class="call-replay" id="callReplay">↻ Replay</button>
+        </div>
         <ul>
-          <li>Completed a real end-to-end booking on a live phone call, against a mock API backend.</li>
-          <li>FAQ and human-escalation branches; never states data a tool didn't return.</li>
-          <li>Tested in the channel it ships in: text tests passed but real calls failed, so I verified against real call data.</li><li>Filed 7 platform findings to Encore along the way.</li>
+          <li>Completed a real end-to-end booking on a live phone call.</li>
+          <li>Text tests passed but real calls failed, so I verified it against real call data.</li>
         </ul>
         <button class="ask-about" data-q="Tell me about the Tal project">Ask the agent about Tal</button>
       </article>
@@ -613,7 +649,7 @@ html[data-v] .sb h4{text-transform:none;font-weight:700;letter-spacing:-.03em}
             <div class="sb-h"><h4>Shift scheduler</h4><span class="tag plan">Built on Base44 · in build</span></div>
             <p>A weekly scheduling app for a small business with three ice cream shops. Employees submit availability, and the app builds the week by the shops' own rules.</p>
             <ul>
-              <li>Auto-scheduling by headcount and the right mix of shift leads, experienced staff, new hires and trainees.</li>
+              <li>Auto-scheduling with the right mix of experience on every shift.</li>
               <li>Weather-based staffing, because a heatwave changes an ice cream shop's whole day.</li>
             </ul>
             <button class="ask-about" data-q="Tell me about the shift scheduling app">Ask the agent about it</button>
@@ -622,8 +658,8 @@ html[data-v] .sb h4{text-transform:none;font-weight:700;letter-spacing:-.03em}
             <div class="sb-h"><h4>PWR House</h4><span class="tag plan">In build · MVP Jan 2027</span></div>
             <p>An AI layer on top of Arbox for a boutique fitness studio: dashboards for members, coaches and management, automations that replace manual reports, and later a WhatsApp agent.</p>
             <ul>
-              <li>Every requirement mapped against Arbox's Open API and verified on the studio's real account before building on it.</li>
-              <li>Phased rollout with gates, starting with a pilot of 2 coaches and 10 members.</li>
+              <li>Every requirement verified against Arbox's API on the studio's real account before building.</li>
+              <li>Phased rollout, starting with a small pilot.</li>
             </ul>
             <button class="ask-about" data-q="Tell me about PWR House">Ask the agent about it</button>
           </div>
@@ -636,8 +672,6 @@ html[data-v] .sb h4{text-transform:none;font-weight:700;letter-spacing:-.03em}
         <ul class="rules">
           <li>Every fact comes from a tool reading a structured profile. The model never writes a fact on its own.</li>
           <li>No source, no answer: anything not in the data gets "I don't know, ask Gaia directly."</li>
-          <li>Instant mode runs the same tools with no LLM at all, so the engine stands on its own.</li>
-          <li>Tough questions get answers Gaia wrote herself, and anything she would rather discuss in person is routed to her email.</li>
         </ul>
         <div class="tools" aria-label="Tools the agent can call">
           <code>get_strengths<em>()</em></code>
@@ -755,10 +789,10 @@ var KB={
      how:["Downloads six source exports (3 Google Sheets tabs and 3 Retool exports) through the browser and verifies them before anything runs.","Processes them into three reports: the daily order summary, an at-risk style-color report per market, and a stale-orders report for orders stuck in one status too long.","Ends by creating an email draft to stakeholders with all three reports attached, only if every step succeeded."],
      results:["Turned a manual morning routine into one verified run."],
      skills:["automation","browser automation","reporting","google sheets","retool","email automation","data validation"]},
-    {id:"base44",name:"Human Not Included (Base44 Career Boost)",aka:["base44","base 44","wix","career boost","marketing","campaign","human not included","farmbuilt","marketer"],
+    {id:"base44",name:"Human Not Included (Base44 Career Boost)",aka:["base44","base 44","wix","career boost","marketing","campaign","human not included","marketer"],
      what:"Gaia's solo project in Base44's two-day Career Boost program (Full-Stack AI Marketer, Nov 2026): a $100K awareness and engagement campaign concept, built in about four hours. The hook is the everyday question 'Why isn't there just...?'; the action everywhere is 'Finish the sentence. Start the app.'",
      how:["Concept: a street box that lights up when someone steps in; they finish the sentence and that sentence becomes the prompt for their app. Proposed for New York, Sao Paulo and Tokyo, with TikTok Lives, creators, Meta ads and digital bus-stop screens.","Built a working interactive demo on Base44: one question, a live sticky-note board, a prompt generated for each note, an admin screen and tracking by source. It creates prompts; people paste them into Base44.","Made a 33.6-second film and a 16.5-second vertical UGC-style ad with AI video tools (AI-generated, with a scripted character), plus a measurement funnel: scan, write, copy, click, start.","Key judgment calls: dropped the line 'Your complaint is the prompt' because it felt negative, and made sure each person builds their own solution."],
-     results:["Delivered a 13-slide pitch with a live demo, film, ad and measurement plan in one day. The pitch deck is public: https://claude.ai/artifact/58oEfptUFRbR6t88HLATD1","On day one, Gaia's team built #FarmBuilt, a campaign for US family farms where the next generation is leaving, with a demo farm platform on Base44."],
+     results:["Delivered a 13-slide pitch with a live demo, film, ad and measurement plan in one day. The pitch deck is public: https://claude.ai/artifact/58oEfptUFRbR6t88HLATD1"],
      note:"Concept work for the program, not an official Base44 campaign; planning numbers are assumptions, not results. Made with substantial help from AI tools including Claude. The program made Gaia realize how much she loves marketing.",
      skills:["marketing","campaign strategy","storytelling","base44","no-code","ai video","measurement","prototyping","ai tools"]},
     {id:"shifts",name:"Shift scheduling app for a small business",aka:["shift","scheduling","schedule","ice cream","small business","roster","staff"],
@@ -1337,6 +1371,63 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener
 (function(){var v=document.querySelector(".vid video");if(!v||!("IntersectionObserver" in window))return;
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.35}).observe(v);})();
+
+/* Base44 carousel: arrows + counter over a scroll-snap track */
+(function(){
+  var t=document.getElementById("carTrack");if(!t)return;
+  var s=t.querySelectorAll("img"),p=document.getElementById("carPrev"),n=document.getElementById("carNext"),c=document.getElementById("carCount");
+  function idx(){var best=0,d=1e9;for(var k=0;k<s.length;k++){var x=Math.abs(s[k].offsetLeft-t.offsetLeft-t.scrollLeft);if(x<d){d=x;best=k;}}return best;}
+  function upd(){var i=idx();c.textContent=(i+1)+" / "+s.length;p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;}
+  function go(d){var i=Math.max(0,Math.min(s.length-1,idx()+d));t.scrollTo({left:s[i].offsetLeft-t.offsetLeft,behavior:"smooth"});}
+  p.addEventListener("click",function(){go(-1);});n.addEventListener("click",function(){go(1);});
+  t.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();go(1);}if(e.key==="ArrowLeft"){e.preventDefault();go(-1);}});
+  var r;t.addEventListener("scroll",function(){cancelAnimationFrame(r);r=requestAnimationFrame(upd);},{passive:true});
+  window.addEventListener("resize",upd);upd();
+})();
+
+/* Tal: excerpt of a real test call (Retell), name and phone changed, overlapping fragments removed */
+(function(){
+  var log=document.getElementById("callLog"),btn=document.getElementById("callReplay");if(!log)return;
+  var flow=log.parentNode.querySelectorAll(".flow span");
+  var C=[
+    ["n","welcome"],["a","Hi, thanks for calling MoveWell Studio! This is Tal. How can I help you today?"],
+    ["u","Hi. I want to schedule a practice."],
+    ["n","booking"],["a","Great! Can I get your name to start the booking?"],
+    ["u","My name is Alex."],
+    ["a","Thanks, Alex. Which branch would you like to book your class at: Dizengoff, Shenkin, or Habima?"],
+    ["u","Dizengoff. Can you explain to me about each type?"],
+    ["a","Functional is a full body workout using natural movements, good for all levels. Strength focuses on lifting and building muscle. Stretch is all about mobility and deep stretching."],
+    ["u","What is your favorite?"],
+    ["a","I don't have personal favorites, but all three classes are great options. Which one would you like to book: functional, strength, or stretch?"],
+    ["u","Functional."],["a","Which day would you like to book your functional class at Dizengoff?"],
+    ["u","Sunday."],["g"],
+    ["t","extract_dynamic_variables()"],["n","check"],["t","check_availability()"],
+    ["a","Let me check that for you, one moment."],
+    ["n","offer"],["a","On Sunday at Dizengoff, we have open slots at seven in the morning, nine in the morning, and six in the evening. Which of these times works best for you?"],
+    ["u","The morning."],["a","You can choose between seven or nine in the morning. Which one would you like?"],
+    ["u","Nine. I love to wake up late."],
+    ["n","book"],["t","book_session()"],
+    ["n","confirm"],["a","Great, booking your functional class at Dizengoff for Sunday at nine in the morning."],
+    ["u","Thank you so much. I appreciate you."]
+  ];
+  var timer=null,i=0,reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function node(n){for(var k=0;k<flow.length;k++)flow[k].classList.toggle("on",flow[k].getAttribute("data-n")===n);}
+  function add(s){
+    if(s[0]==="n"){node(s[1]);return 0;}
+    var el=document.createElement("div");
+    if(s[0]==="t"){el.className="tool";el.textContent="⚙ "+s[1];}
+    else if(s[0]==="g"){el.className="gap";el.textContent="· · ·";}
+    else{el.className="msg "+s[0];var w=document.createElement("span");w.className="who";w.textContent=s[0]==="a"?"Tal":"Caller";var b=document.createElement("div");b.className="b";b.textContent=s[1];el.appendChild(w);el.appendChild(b);}
+    log.appendChild(el);log.scrollTop=log.scrollHeight;
+    return s[0]==="a"?Math.min(2600,700+s[1].length*16):s[0]==="u"?1100:600;
+  }
+  function step(){if(i>=C.length){timer=null;return;}var d=add(C[i++]);timer=setTimeout(step,d);}
+  function play(){clearTimeout(timer);log.innerHTML="";i=0;
+    if(reduce){while(i<C.length)add(C[i++]);log.scrollTop=0;return;}step();}
+  btn.addEventListener("click",play);
+  if(!("IntersectionObserver" in window)){play();return;}
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();play();}},{threshold:.4});io.observe(log);
+})();
 </script>
 </body>
 </html>

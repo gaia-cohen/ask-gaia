@@ -10,6 +10,8 @@ Personal portfolio of Gaia Cohen with a chat agent that answers questions about 
 - `index.html` · the whole site in one file: CSS, the KB object, the deterministic TOOLS, the keyword router (Instant mode), SYSTEM and SCHEMAS (Conversational mode), and the GSAP scroll animations (design "E · Agent build", `<html data-v="e">`).
 - `netlify/functions/chat.mjs` · Gemini proxy at `/api/chat`. Env var `GEMINI_API_KEY` is set in Netlify. Never print or commit the key.
 - `netlify.toml`, `Gaia_Cohen_CV.pdf`, `invoice-demo.mp4` + `invoice-demo.jpg` (demo recording on sample data).
+- `favicon.svg` (G monogram), `gaia.webp` (Gaia's cutout photo beside "Why Gaia"), `img/hni-1..6.webp` (Base44 campaign slides carousel, from her LinkedIn carousel PDF).
+- The Tal card plays an excerpt of a real Retell test call as text (in the script at the end of `index.html`). The caller's name is changed and the phone number removed; keep it that way.
 
 ## Rules for content
 - Never invent facts about Gaia. Every claim on the site and in the KB must come from her.
